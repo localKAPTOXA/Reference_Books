@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа 8. Модуль справочников</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <div class="shell">
+    <aside class="sidebar panel">
+      <div class="brand">
+        <p class="eyebrow">Лабораторная работа 8</p>
+        <h1>Модуль справочников</h1>
+        <p class="brand-copy">
+          Метаданные справочников, SQLite, CRUD-операции, корректная сортировка и интерфейс на русском языке.
+        </p>
+      </div>
+
+      <section class="student-card" id="profile"></section>
+
+      <section class="nav-section">
+        <div class="section-copy">
+          <h2>Справочники</h2>
+          <p>Выберите справочник, чтобы открыть таблицу значений и форму редактирования.</p>
+        </div>
+        <nav class="dictionary-list" id="dictionary-list" aria-label="Список справочников"></nav>
+      </section>
+    </aside>
+
+    <main class="content">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Рабочая область</p>
+          <h2 id="dictionary-title">Загрузка данных...</h2>
+          <p id="dictionary-description">Подготавливаю структуру справочника и форму ввода.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="refresh-button" class="button button-secondary" type="button">Обновить</button>
+          <button id="add-button" class="button" type="button">Добавить запись</button>
+        </div>
+      </section>
+
+      <section class="board panel">
+        <div class="board-header">
+          <div>
+            <h3>Таблица значений</h3>
+            <p>Клик по заголовку столбца меняет порядок сортировки. Даты выводятся в формате ДД.ММ.ГГГГ.</p>
+          </div>
+          <div class="status-pill" id="status-pill">Подключение к данным...</div>
+        </div>
+
+        <div class="table-shell">
+          <table class="records-table">
+            <thead id="records-head"></thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Запись справочника</p>
+          <h3 id="modal-title">Редактирование</h3>
+          <p id="modal-subtitle">Форма будет собрана из метаданных выбранного справочника.</p>
+        </div>
+        <button id="close-modal-button" class="icon-button" type="button" aria-label="Закрыть форму">×</button>
+      </div>
+
+      <form id="record-form" class="record-form">
+        <p id="form-error" class="form-error hidden"></p>
+        <div id="form-grid" class="form-grid"></div>
+
+        <div class="form-actions">
+          <button id="cancel-button" class="button button-secondary" type="button">Отмена</button>
+          <button id="save-button" class="button" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
